@@ -24,9 +24,7 @@ class TaskViewModel : ViewModel() {
         observeTasks()
     }
 
-    /**
-     * Listen real-time to Firestore updates
-     */
+    // Update data from firestore
     private fun observeTasks() {
         listenerRegistration = db.collection("tasks")
             .addSnapshotListener { snapshot, error ->
@@ -48,9 +46,7 @@ class TaskViewModel : ViewModel() {
             }
     }
 
-    /**
-     * Add a new task to Firestore
-     */
+    // Add new task
     fun addTask(name: String, date: String) {
         val newTask = mapOf(
             "name" to name,
@@ -69,9 +65,7 @@ class TaskViewModel : ViewModel() {
         }
     }
 
-    /**
-     * Toggle status checkbox (done <-> undone)
-     */
+    // Toggle Status Checkbox
     fun toggleDone(task: Task) {
         viewModelScope.launch {
             db.collection("tasks").document(task.id)
@@ -81,6 +75,21 @@ class TaskViewModel : ViewModel() {
                 }
         }
     }
+
+    // delete task
+    fun deleteTask(taskId: String) {
+        viewModelScope.launch {
+            db.collection("tasks").document(taskId)
+                .delete()
+                .addOnSuccessListener {
+                    println("Task berhasil dihapus: $taskId")
+                }
+                .addOnFailureListener { e ->
+                    println("Gagal menghapus task: ${e.message}")
+                }
+        }
+    }
+
 
     override fun onCleared() {
         super.onCleared()

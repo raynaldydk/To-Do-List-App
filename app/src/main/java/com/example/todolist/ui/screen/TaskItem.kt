@@ -1,12 +1,23 @@
 package com.example.todolist.ui.screen
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.todolist.model.Task
 
@@ -14,7 +25,7 @@ import com.example.todolist.model.Task
 fun TaskItem(
     task: Task,
     onCheckedChange: (Boolean) -> Unit,
-    onDelete: (() -> Unit)? = null
+    onDelete: () -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -34,11 +45,15 @@ fun TaskItem(
             ) {
                 Text(
                     text = task.name,
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        textDecoration = if (task.done) TextDecoration.LineThrough else TextDecoration.None
+                    )
                 )
                 Text(
                     text = task.date,
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        textDecoration = if (task.done) TextDecoration.LineThrough else TextDecoration.None
+                    )
                 )
             }
 
@@ -48,13 +63,12 @@ fun TaskItem(
                     onCheckedChange = onCheckedChange
                 )
 
-                onDelete?.let {
-                    IconButton(onClick = it) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Hapus Task"
-                        )
-                    }
+                IconButton(onClick = onDelete) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Hapus Task",
+                        tint = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         }
